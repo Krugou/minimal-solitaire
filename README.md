@@ -8,6 +8,7 @@ A clean, tactile Klondike Solitaire for desktop and mobile.
 - Drag cards, or tap: a card with one possible move goes there, otherwise its options light up. Double-tap sends it to the foundation.
 - Unlimited undo, restart and auto-complete
 - Slate, emerald and black tables
+- English and Finnish, following your browser's language until you choose one
 - Your game, settings and record are saved in the browser
 
 Shortcuts: `Space` draw, `U` or `Ctrl+Z` undo, `R` restart, `N` new game, `M` sound, `S` settings.

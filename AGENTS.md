@@ -23,9 +23,11 @@ Klondike Solitaire in Vite, TypeScript, HTML and CSS. Keep it free of frameworks
 | `src/main.ts` | Layout, rendering, tap and drag input, dialogs, clock. |
 | `src/cards.ts` | Card markup and suit vectors. |
 | `src/sound.ts` | Synthesised Web Audio effects. |
+| `src/i18n.ts` | English and Finnish text, card names and number formats. |
 | `src/storage.ts` | `localStorage` saves, validated on load. |
 | `test/engine.test.ts` | Rules tests, run with Node's built-in test runner. |
 
 - Rule changes belong in `engine.ts` with a test. Engine functions return a new state and never mutate their input, because undo relies on it.
 - Keep `base: './'` in `vite.config.ts`; the site is served from a subpath.
+- Never hard-code user-facing text. Add it to both languages in `i18n.ts`, and mark static HTML with `data-t`.
 - Check layout changes at phone portrait, phone landscape and desktop sizes.

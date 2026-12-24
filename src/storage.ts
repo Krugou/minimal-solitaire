@@ -1,4 +1,5 @@
 import { isValidState, type DrawCount, type Scoring, type State } from './engine.ts';
+import { browserLang, type Lang } from './i18n.ts';
 
 export type Theme = 'slate' | 'emerald' | 'black';
 
@@ -7,6 +8,7 @@ export interface Settings {
   scoring: Scoring;
   theme: Theme;
   muted: boolean;
+  lang: Lang;
 }
 
 export interface Stats {
@@ -55,6 +57,7 @@ export function loadSettings(): Settings {
     scoring: oneOf<Scoring>(s?.scoring, ['standard', 'none', 'vegas']),
     theme: oneOf<Theme>(s?.theme, ['slate', 'emerald', 'black']),
     muted: s?.muted === true,
+    lang: s?.lang === 'en' || s?.lang === 'fi' ? s.lang : browserLang(),
   };
 }
 

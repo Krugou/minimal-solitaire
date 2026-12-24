@@ -14,69 +14,76 @@
       <h1>Minimal Solitaire</h1>
 
       <dl class="stats">
-        <div><dt>Time</dt><dd id="time">0:00</dd></div>
-        <div><dt>Moves</dt><dd id="moves">0</dd></div>
-        <div id="score-box"><dt>Score</dt><dd id="score">0</dd></div>
+        <div><dt data-t="time">Time</dt><dd id="time">0:00</dd></div>
+        <div><dt data-t="moves">Moves</dt><dd id="moves">0</dd></div>
+        <div id="score-box"><dt data-t="score">Score</dt><dd id="score">0</dd></div>
       </dl>
 
-      <nav class="actions" aria-label="Game controls">
-        <button id="undo" type="button" title="Undo (U)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11H9" /></svg><span>Undo</span>
+      <nav class="actions" aria-label="Game controls" data-t-label="controls">
+        <button id="undo" type="button" data-t-label="undo" data-key="U">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11H9" /></svg><span data-t="undo">Undo</span>
         </button>
-        <button id="restart" type="button" title="Restart this deal (R)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.6 10A7.5 7.5 0 1 1 4.5 14" /></svg><span>Restart</span>
+        <button id="restart" type="button" data-t-label="restart" data-key="R">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v5h5M5.6 10A7.5 7.5 0 1 1 4.5 14" /></svg><span data-t="restart">Restart</span>
         </button>
-        <button id="new" type="button" title="New game (N)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span>New game</span>
+        <button id="new" type="button" data-t-label="newGame" data-key="N">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span data-t="newGame">New game</span>
         </button>
-        <button id="mute" type="button" title="Sound (M)" aria-label="Sound" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" /><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="off" d="m16 9.5 5 5m0-5-5 5" /></svg><span>Sound</span>
+        <button id="mute" type="button" data-t-label="sound" data-key="M" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" /><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="off" d="m16 9.5 5 5m0-5-5 5" /></svg><span data-t="sound">Sound</span>
         </button>
-        <button id="settings" type="button" title="Settings and stats (S)">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9" /><circle cx="15.5" cy="7" r="2.5" /><circle cx="8.5" cy="17" r="2.5" /></svg><span>Settings</span>
+        <button id="settings" type="button" data-t-label="settings" data-key="S">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9" /><circle cx="15.5" cy="7" r="2.5" /><circle cx="8.5" cy="17" r="2.5" /></svg><span data-t="settings">Settings</span>
         </button>
       </nav>
 
-      <main id="board" aria-label="Solitaire board"></main>
-      <button id="auto" type="button" hidden>Auto-complete</button>
+      <main id="board" aria-label="Solitaire board" data-t-label="board"></main>
+      <button id="auto" type="button" hidden data-t="autoComplete">Auto-complete</button>
     </div>
 
     <dialog id="settings-dialog" aria-labelledby="settings-title">
       <form method="dialog">
-        <h2 id="settings-title">Settings</h2>
+        <h2 id="settings-title" data-t="settings">Settings</h2>
         <fieldset>
-          <legend>Draw</legend>
+          <legend data-t="draw">Draw</legend>
           <div class="segments">
-            <label><input type="radio" name="draw" value="1" /><span>Draw 1</span></label>
-            <label><input type="radio" name="draw" value="3" /><span>Draw 3</span></label>
+            <label><input type="radio" name="draw" value="1" /><span data-t="draw1">Draw 1</span></label>
+            <label><input type="radio" name="draw" value="3" /><span data-t="draw3">Draw 3</span></label>
           </div>
         </fieldset>
         <fieldset>
-          <legend>Scoring</legend>
+          <legend data-t="scoring">Scoring</legend>
           <div class="segments">
-            <label><input type="radio" name="scoring" value="none" /><span>Off</span></label>
-            <label><input type="radio" name="scoring" value="standard" /><span>Standard</span></label>
-            <label><input type="radio" name="scoring" value="vegas" /><span>Vegas</span></label>
+            <label><input type="radio" name="scoring" value="none" /><span data-t="scoringOff">Off</span></label>
+            <label><input type="radio" name="scoring" value="standard" /><span data-t="scoringStandard">Standard</span></label>
+            <label><input type="radio" name="scoring" value="vegas" /><span data-t="scoringVegas">Vegas</span></label>
           </div>
-          <p class="hint" id="vegas-hint">Vegas costs $52 a deal, pays $5 per foundation card, and limits passes through the stock.</p>
+          <p class="hint" id="vegas-hint" data-t="vegasHint">Vegas costs $52 a deal, pays $5 per foundation card, and limits passes through the stock.</p>
         </fieldset>
-        <p class="hint notice" id="pending">Draw and scoring changes start with your next deal.</p>
+        <p class="hint notice" id="pending" data-t="pending">Draw and scoring changes start with your next deal.</p>
         <fieldset>
-          <legend>Table</legend>
+          <legend data-t="table">Table</legend>
           <div class="segments">
-            <label><input type="radio" name="theme" value="slate" /><span><i class="swatch slate"></i>Slate</span></label>
-            <label><input type="radio" name="theme" value="emerald" /><span><i class="swatch emerald"></i>Emerald</span></label>
-            <label><input type="radio" name="theme" value="black" /><span><i class="swatch black"></i>Black</span></label>
+            <label><input type="radio" name="theme" value="slate" /><span><i class="swatch slate"></i><em data-t="slate">Slate</em></span></label>
+            <label><input type="radio" name="theme" value="emerald" /><span><i class="swatch emerald"></i><em data-t="emerald">Emerald</em></span></label>
+            <label><input type="radio" name="theme" value="black" /><span><i class="swatch black"></i><em data-t="black">Black</em></span></label>
           </div>
         </fieldset>
-        <h2>Your record</h2>
+        <fieldset>
+          <legend data-t="language">Language</legend>
+          <div class="segments">
+            <label><input type="radio" name="lang" value="en" /><span lang="en">English</span></label>
+            <label><input type="radio" name="lang" value="fi" /><span lang="fi">Suomi</span></label>
+          </div>
+        </fieldset>
+        <h2 data-t="record">Your record</h2>
         <dl class="record">
-          <div><dt>Won</dt><dd id="wins"></dd></div>
-          <div><dt>Lost</dt><dd id="losses"></dd></div>
-          <div><dt>Win rate</dt><dd id="rate"></dd></div>
-          <div><dt>Best time</dt><dd id="best"></dd></div>
+          <div><dt data-t="won">Won</dt><dd id="wins"></dd></div>
+          <div><dt data-t="lost">Lost</dt><dd id="losses"></dd></div>
+          <div><dt data-t="winRate">Win rate</dt><dd id="rate"></dd></div>
+          <div><dt data-t="bestTime">Best time</dt><dd id="best"></dd></div>
         </dl>
-        <button class="primary">Done</button>
+        <button class="primary" data-t="done">Done</button>
       </form>
     </dialog>
 
@@ -85,7 +92,7 @@
         <h2 id="confirm-title"></h2>
         <p id="confirm-text"></p>
         <div class="row">
-          <button value="cancel">Keep playing</button>
+          <button value="cancel" data-t="keepPlaying">Keep playing</button>
           <button class="primary" value="ok" id="confirm-ok"></button>
         </div>
       </form>
@@ -93,11 +100,11 @@
 
     <dialog id="win-dialog" aria-labelledby="win-title">
       <form method="dialog">
-        <h2 id="win-title">You won</h2>
+        <h2 id="win-title" data-t="youWon">You won</h2>
         <p id="win-text"></p>
         <div class="row">
-          <button value="replay">Replay deal</button>
-          <button class="primary" value="new">New game</button>
+          <button value="replay" data-t="replay">Replay deal</button>
+          <button class="primary" value="new" data-t="newGame">New game</button>
         </div>
       </form>
     </dialog>

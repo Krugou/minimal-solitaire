@@ -181,6 +181,7 @@ legend { padding: 0 0 7px; font-size: 14px; color: var(--ink-soft); }
 .segments span { display: flex; align-items: center; justify-content: center; gap: 7px; height: 38px; border-radius: 8px; font-size: 14px; font-weight: 500; }
 .segments input:checked + span { background: var(--ink); color: #16181c; }
 .segments input:focus-visible + span { outline: 3px solid var(--accent); }
+.segments em { font-style: normal; }
 .swatch { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.55); }
 .swatch.slate { background: #34414e; }
 .swatch.emerald { background: #28533f; }
@@ -215,7 +216,7 @@ dialog .notice { color: var(--accent); }
 }
 @media (max-width: 400px) {
   h1 { font-size: 0; }
-  h1::after { content: 'Solitaire'; font-size: 14px; }
+  h1::after { content: attr(data-short); font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .inner { transition-duration: 1ms !important; transition-delay: 0s !important; }

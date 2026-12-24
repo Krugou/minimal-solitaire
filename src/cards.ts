@@ -1,9 +1,5 @@
 import { isRed, rankOf, suitOf } from './engine.ts';
 
-const SUIT_NAMES = ['spades', 'hearts', 'clubs', 'diamonds'];
-const RANK_NAMES = [
-  'Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Jack', 'Queen', 'King',
-];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 
 const SUIT_PATHS = [
@@ -22,8 +18,6 @@ const COURT_PATHS: Record<number, string> = {
 
 export const suitSvg = (suit: number, className = '') =>
   `<svg class="${className}" viewBox="0 0 24 24" aria-hidden="true"><path d="${SUIT_PATHS[suit]}"/></svg>`;
-
-export const cardName = (card: number) => `${RANK_NAMES[rankOf(card) - 1]} of ${SUIT_NAMES[suitOf(card)]}`;
 
 export function createCard(card: number): HTMLElement {
   const rank = rankOf(card);

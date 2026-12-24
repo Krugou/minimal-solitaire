@@ -1,9 +1,10 @@
-import { cardName, createCard, suitSvg } from './cards.ts';
+import { createCard, suitSvg } from './cards.ts';
 import {
   FOUNDATION, STOCK, WASTE, applyMove, applyStep, autoCompletePlan, canDraw, canMove, canPick, canRecycle, deal,
   drawStock, isFoundation, isTableau, isWon, rankOf, shuffledDeck, suitOf, targets, usefulTargets,
   type Move, type State, type Step,
 } from './engine.ts';
+import { cardName, money, percent, selectedText, setLang, stockText, t, winSummary } from './i18n.ts';
 import { setMuted, sound } from './sound.ts';
 import { loadGame, loadSettings, loadStats, save, type Game } from './storage.ts';
 
@@ -160,7 +161,7 @@ function render() {
       const reachable = up && !buried && canPick(s, p, i);
       el.tabIndex = reachable ? 0 : -1;
       el.ariaHidden = reachable ? null : 'true';
-      el.ariaLabel = up ? cardName(card) : 'Face-down card';
+      el.ariaLabel = up ? cardName(card) : t('faceDown');
     });
   });
   applyDepth();
@@ -170,8 +171,8 @@ function render() {
   const icon = canRecycle(s) || !s.piles[WASTE].length ? RECYCLE_ICON : BLOCKED_ICON;
   stockSlot.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`;
   stockSlot.ariaLabel = s.piles[STOCK].length
-    ? `Stock, ${s.piles[STOCK].length} cards. Draw.`
-    : canRecycle(s) ? 'Stock empty. Turn the waste over.' : 'Stock finished';
+    ? stockText(s.piles[STOCK].length)
+    : canRecycle(s) ? t('stockRecycle') : t('stockDone');
   renderChrome();
 }
 
@@ -192,7 +193,7 @@ function formatTime(ms: number) {
   return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
 }
 const formatScore = (s: State) =>
-  s.scoring === 'vegas' ? `${s.score < 0 ? '−' : ''}$${Math.abs(s.score)}` : String(s.score);
+  s.scoring === 'vegas' ? money(s.score) : String(s.score);
 
 /** Gathers the deck at the stock, then deals it out row by row. */
 function animateDeal() {
@@ -274,9 +275,8 @@ function finish() {
   }
   game.recorded = true;
   const { state, elapsed } = game;
-  const parts = [`${formatTime(elapsed)} on the clock`, `${state.moves} moves`];
-  if (state.scoring !== 'none') parts.push(`score ${formatScore(state)}`);
-  $('win-text').textContent = `${parts.join(', ')}.${record ? ' Your best time so far.' : ''}`;
+  const score = state.scoring === 'none' ? null : formatScore(state);
+  $('win-text').textContent = winSummary(formatTime(elapsed), state.moves, score) + (record ? ` ${t('newBest')}` : '');
   setTimeout(() => {
     if (!isWon(game.state) || document.querySelector('dialog[open]')) return;
     sound.win();
@@ -310,13 +310,13 @@ function restart() {
 
 function askNewGame() {
   if (!game.touched || game.recorded) return newGame();
-  confirmThen('Start a new game?', 'The current game will count as a loss.', 'New game', newGame);
+  confirmThen(t('newTitle'), t('newText'), t('newGame'), newGame);
 }
 
 function askRestart() {
   if (!game.touched) return;
   if (!game.history.length) return restart();
-  confirmThen('Restart this deal?', 'You keep the same cards, but your moves and time are cleared.', 'Restart', restart);
+  confirmThen(t('restartTitle'), t('restartText'), t('restart'), restart);
 }
 
 // ---------------------------------------------------------------- Auto-complete
@@ -510,7 +510,7 @@ function activate(card: number | null, pile: number, index: number) {
   if (options.length === 1 && !isFoundation(pile)) return play({ from: pile, index, to: options[0] });
   if (options.length) {
     selection = { pile, index };
-    $('live').textContent = `${cardName(card)} selected. Choose where to move it.`;
+    $('live').textContent = selectedText(card);
     return render();
   }
   render();
@@ -549,6 +549,7 @@ function confirmThen(title: string, text: string, action: string, run: () => voi
 function applySettings() {
   document.documentElement.dataset.theme = settings.theme;
   document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = THEME_COLORS[settings.theme];
+  setLang(settings.lang);
   setMuted(settings.muted);
   $('mute').setAttribute('aria-pressed', String(!settings.muted));
 }
@@ -556,7 +557,7 @@ function applySettings() {
 const settingsForm = $('settings-dialog').querySelector('form')!;
 
 function showSettingsState() {
-  for (const name of ['draw', 'scoring', 'theme'] as const) {
+  for (const name of ['draw', 'scoring', 'theme', 'lang'] as const) {
     settingsForm.querySelector<HTMLInputElement>(`[name=${name}][value="${settings[name]}"]`)!.checked = true;
   }
   const { draw: activeDraw, scoring } = game.state;
@@ -565,7 +566,7 @@ function showSettingsState() {
   const played = stats.wins + stats.losses;
   $('wins').textContent = String(stats.wins);
   $('losses').textContent = String(stats.losses);
-  $('rate').textContent = played ? `${Math.round((stats.wins / played) * 100)}%` : '–';
+  $('rate').textContent = played ? percent(Math.round((stats.wins / played) * 100)) : '–';
   $('best').textContent = stats.best === null ? '–' : formatTime(stats.best);
 }
 
@@ -574,14 +575,15 @@ settingsForm.addEventListener('change', () => {
   settings.draw = Number(data.get('draw')) as typeof settings.draw;
   settings.scoring = data.get('scoring') as typeof settings.scoring;
   settings.theme = data.get('theme') as typeof settings.theme;
+  settings.lang = data.get('lang') as typeof settings.lang;
   save('settings', settings);
   applySettings();
   // Nothing played yet, so the current deal can switch rules on the spot.
   if (!game.touched) {
     game = freshGame(game.deck);
     save('game', game);
-    render();
   }
+  render();
   showSettingsState();
 });
 
