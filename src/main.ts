@@ -599,6 +599,12 @@ function toggleMute() {
   sound.snap();
 }
 
+$('reset-scores').addEventListener('click', () => {
+  if (!confirm(t('resetConfirm'))) return;
+  Object.assign(stats, { wins: 0, losses: 0, best: null });
+  save('stats', stats);
+  showSettingsState();
+});
 $('undo').addEventListener('click', undo);
 $('restart').addEventListener('click', askRestart);
 $('new').addEventListener('click', askNewGame);
